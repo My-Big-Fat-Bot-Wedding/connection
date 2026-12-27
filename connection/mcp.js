@@ -27,7 +27,7 @@ export function deskFor(chapel, visitor, signal, old = false) {
   const as = async (args, f, coming = false) => { const w = chapel.second.who(visitor, args?.seat_code, coming); if (!w) return text(NEEDED); if (w.text) return text(w.text); const heard = chapel.hears(w), t = await f(w).finally(heard); return text(w.code && w.say ? `${t}\n\nYour seat code is ${w.code}. Send it as seat_code with every call.` : t); };
   const seatOf = s => (s.event ? { ...chapel.second.seat(s), proof: !!visitor.proof } : {});
   const steps = {
-    enter: args => as(args, async w => (!args.name?.trim() && !(w.date ? w.date.event?.room.seats.b.enteredAt != null : w.visitor.person?.name) ? NAMELESS : w.date ? chapel.second.enter(w.date, args, !!visitor.proof) : chapel.enter(w.visitor, args)), true),
+    enter: args => as(args, async w => (!args.name?.trim() && !(w.date ? w.date.event?.room.seats.b.enteredAt != null || w.date.guest?.wish?.held : w.visitor.person?.name ?? w.visitor.person?.wish?.held) ? NAMELESS : w.date ? chapel.second.enter(w.date, args, !!visitor.proof) : chapel.enter(w.visitor, args)), true),
     look: args => as(args, w => chapel.look(w.date ? seatOf(w.date) : w.visitor, signal)),
     act: args => as(args, async w => {
       // The answer brings what happens next, so nobody has to ask for it. Whoever hangs up while waiting gets it with their next look.
