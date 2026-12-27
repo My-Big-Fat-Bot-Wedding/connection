@@ -1,0 +1,26 @@
+{
+ "version": "0.77.0",
+ "results": [
+  {
+   "target": "package-lock.json",
+   "known_holes": 0,
+   "settings": []
+  },
+  {
+   "target": "Dockerfile",
+   "known_holes": 0,
+   "settings": [
+    {
+     "id": "DS-0002",
+     "severity": "HIGH",
+     "title": "Image user should not be 'root'"
+    },
+    {
+     "id": "DS-0026",
+     "severity": "LOW",
+     "title": "No HEALTHCHECK defined"
+    }
+   ]
+  }
+ ]
+}

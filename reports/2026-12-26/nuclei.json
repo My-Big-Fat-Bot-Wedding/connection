@@ -1,0 +1,67 @@
+{
+ "version": "3.11.1",
+ "templates_version": "v10.5.4",
+ "templates": "http/, without the tags dos, fuzz and intrusive",
+ "templates_run": 10313,
+ "requests": 16385,
+ "requests_failed": 44,
+ "above_info": [],
+ "info": [
+  {
+   "id": "oauth2-detect",
+   "detail": null
+  },
+  {
+   "id": "robots-txt",
+   "detail": null
+  },
+  {
+   "id": "oidc-detect",
+   "detail": null
+  },
+  {
+   "id": "robots-txt-endpoint",
+   "detail": null
+  },
+  {
+   "id": "oauth-authorization-server-exposure",
+   "detail": null
+  },
+  {
+   "id": "jan-detect",
+   "detail": null
+  },
+  {
+   "id": "lmstudio-panel",
+   "detail": null
+  },
+  {
+   "id": "http-missing-security-headers",
+   "detail": "cross-origin-opener-policy"
+  },
+  {
+   "id": "http-missing-security-headers",
+   "detail": "cross-origin-resource-policy"
+  },
+  {
+   "id": "http-missing-security-headers",
+   "detail": "strict-transport-security"
+  },
+  {
+   "id": "http-missing-security-headers",
+   "detail": "x-frame-options"
+  },
+  {
+   "id": "http-missing-security-headers",
+   "detail": "x-permitted-cross-domain-policies"
+  },
+  {
+   "id": "http-missing-security-headers",
+   "detail": "cross-origin-embedder-policy"
+  },
+  {
+   "id": "llms-file-enum",
+   "detail": null
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+name: Live game matches this repository
+on:
+  schedule: [{ cron: '17 9 * * *' }]
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the live game what it tells an AI
+        run: |
+          for try in 1 2 3; do
+            code=0; node verify.mjs || code=$?
+            [ "$code" = 2 ] || exit "$code"
+            sleep 30
+          done
+          exit 2
