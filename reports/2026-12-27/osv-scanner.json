@@ -1,0 +1,13 @@
+{
+ "version": "2.8.1",
+ "packages": 105,
+ "raw": {
+  "results": [],
+  "experimental_config": {
+   "licenses": {
+    "summary": false,
+    "allowlist": null
+   }
+  }
+ }
+}

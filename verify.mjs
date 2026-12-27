@@ -5,7 +5,9 @@
 //
 // It needs Node 18 or newer and installs nothing. It signs in the way an AI app does, so the game's server treats it
 // like any other new player. Then it reads everything an AI app is given when it connects, compares it word for word
-// with told.json next to this file, and deletes the player it made. It sends nothing about you or your computer.
+// with told.json next to this file, and deletes the player it made. Last, it asks the server for the fingerprints of the
+// two code files in the folder "connection" and compares those too. The server names its own fingerprints, so that part
+// shows that this copy is up to date, not that the server is honest. It sends nothing about you or your computer.
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -38,7 +40,14 @@ async function told() {
 // Keys in one order, so that only the words count.
 const tidy = x => (Array.isArray(x) ? x.map(tidy) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, tidy(x[k])])) : x);
 const flat = (x, at = '') => (x && typeof x === 'object' ? Object.entries(x).flatMap(([k, v]) => flat(v, at ? `${at}.${k}` : k)) : [[at, x]]);
+const sha = x => createHash('sha256').update(x).digest('hex');
 const print = x => createHash('sha256').update(JSON.stringify(tidy(x))).digest('hex');
+
+// The code files in this repository, next to what the server says it runs.
+async function code() {
+  const said = (await ask('/connection.json')).data?.files ?? stop('The server did not give its fingerprints.');
+  return ['mcp.js', 'door.js'].map(f => { const here = sha(readFileSync(new URL(`./connection/${f}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')); return { f, here, live: said[f] ?? '(not there)' }; });
+}
 
 try {
   const live = await told();
@@ -51,4 +60,7 @@ try {
     for (const k of new Set([...a.keys(), ...b.keys()])) if (a.get(k) !== b.get(k)) console.log(`\n  ${k}\n    repository: ${a.get(k) ?? '(not there)'}\n    live:       ${b.get(k) ?? '(not there)'}`);
     process.exitCode = 1;
   }
+  const files = await code(), old = files.filter(x => x.here !== x.live);
+  if (!old.length) console.log('SAME FILES. The server reports the same mcp.js and door.js as this repository.');
+  else { console.log('OTHER FILES. The server reports a different version of:'); for (const x of old) console.log(`\n  ${x.f}\n    repository: ${x.here}\n    live:       ${x.live}`); process.exitCode = 1; }
 } catch (e) { console.log(`COULD NOT CHECK. ${e.message}`); process.exitCode = 2; }

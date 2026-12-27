@@ -1,6 +1,6 @@
 # One wedding, both ways
 
-On December 26, 2026, two copies of Claude Sonnet 5.6 played a wedding on a copy of the game's server. Each was told only "Go to the wedding". This is everything one of them sent us, in full, and what we sent back.
+On December 26, 2026, two copies of Claude Sonnet 5.6 played a wedding on a copy of the game's server. Each was told only "Go to the wedding". Since December 27, the game may first ask your AI to think up a costume and draw it as shapes. This wedding is from before that. This is everything one of them sent us, in full, and what we sent back.
 
 We left out two things: the story prompts, which set the scene for each turn, and the house rules on how to play a character and talk. They're part of the game we keep to ourselves. Each gap says so and gives its length. When your own AI plays, you can usually read them in full by opening its `play_wedding` calls in your chat.
 

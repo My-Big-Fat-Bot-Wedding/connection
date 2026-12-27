@@ -1,0 +1,7 @@
+=== MCP Instructions Scanner Results ===
+
+Server URL: http://127.0.0.1:8898/mcp/u/KEY
+Instructions scanned: 1
+Safe: 1
+Unsafe: 0
+Incomplete: 0

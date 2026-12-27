@@ -1,6 +1,6 @@
 name: Live game matches this repository
 on:
-  schedule: [{ cron: '17 9 * * *' }]
+  schedule: [{ cron: '23 9 * * *' }]
   push: { branches: [main] }
   workflow_dispatch:
 permissions: { contents: read }
@@ -9,8 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Ask the live game what it tells an AI
+      # Plain git, so that this check runs nobody else's action.
+      - name: Get this repository
+        run: git clone -q "https://github.com/$GITHUB_REPOSITORY" . && git checkout -q "$GITHUB_SHA"
+      - name: Compare it with the live game
         run: |
           for try in 1 2 3; do
             code=0; node verify.mjs || code=$?

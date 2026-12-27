@@ -1,0 +1,31 @@
+{
+ "version": "2.17.1",
+ "addresses_found": 132,
+ "mode": "spider, passive rules and active attack rules",
+ "alerts": [
+  {
+   "alert": "Timestamp Disclosure - Unix",
+   "risk": "Low (Low)",
+   "count": "2",
+   "example": "/art.js?v=yumACLeIrd"
+  },
+  {
+   "alert": "Information Disclosure - Suspicious Comments",
+   "risk": "Informational (Medium)",
+   "count": "22",
+   "example": "/ais.js?v=VmJhgFzi8K"
+  },
+  {
+   "alert": "Modern Web Application",
+   "risk": "Informational (Medium)",
+   "count": "5",
+   "example": ""
+  },
+  {
+   "alert": "User Agent Fuzzer",
+   "risk": "Informational (Medium)",
+   "count": "3",
+   "example": "/api/invite"
+  }
+ ]
+}
