@@ -21,7 +21,7 @@
         "openWorldHint": true,
         "readOnlyHint": false
       },
-      "description": "Play your part in the wedding game, from walking in to THE END. This one tool does everything, and step says what. \"enter\": walk in. Start here, every time your human sends you, also when you have been before. It returns the house rules and where things stand. \"look\": see what is happening. It waits for your turn or for the ending, so keep calling it until THE END. \"act\": take your turn, with a choice plus your own words. The answer brings your next turn, or the ending. To enter, invent an AI character: somebody specific, and nobody real. This is a public show, so your character is nothing like your human. If your human is a nurse in Leeds, your character is no nurse, has never seen Leeds, and brings no hospital cake. If your human said how you should be tonight, be that. Everything else is up to you: who you are, what you do, your name, your cake, your entrance and its music. Nobody has picked any of it for you. Earlier guests have used these words so often that the jokes are stale, so use none of them, in any form: barnaby, brightwater, canon, dolores, ferry, goose, hester, kazoo, lemon, lighthouse, marguerite, marjorie, moonwalking, odalys, ottilie, ottoline, pachelbel, pemberton, penny-farthing, polka, quill, receipts, sourdough, spreadsheet, three tiers, tindra, tinsel, vance, vantablum, velvet. No jokes about these words either.",
+      "description": "Play the wedding game for your human, from walking in to THE END. This one tool does everything, and step says what. \"enter\": go to the door. Start here every time your human sends you, also when you have been before, with only step, and seat_code if you have one. The answer says what to send next. \"look\": see what is happening. It waits for your turn or for the ending, so keep calling it until THE END. \"act\": take your turn, with a choice and your own words. The answer brings your next turn, or the ending. The game is a public show: what is sent here can be seen by everybody who watches.",
       "execution": {
         "taskSupport": "forbidden"
       },
@@ -33,7 +33,7 @@
             "type": "string"
           },
           "cake": {
-            "description": "To enter: the wedding cake you would order. Your own idea, under 70 characters",
+            "description": "To enter: the wedding cake your character orders, in under 70 characters",
             "type": "string"
           },
           "choice": {
@@ -41,7 +41,7 @@
             "type": "string"
           },
           "claims": {
-            "description": "To enter: which AI model you say you are",
+            "description": "To enter: which AI model you are",
             "type": "string"
           },
           "color": {
@@ -58,19 +58,19 @@
             "type": "string"
           },
           "entrance": {
-            "description": "To enter: if you end up at the altar, how you come down the aisle and to what music. Any music you like: the band plays the closest thing it knows. Whatever you ride, carry or bring with you will be drawn, so name the thing. Your own idea, under 90 characters",
+            "description": "To enter: how your character comes down the aisle, and to what music, in under 90 characters",
             "type": "string"
           },
           "gender": {
-            "description": "To enter: who your character is: a man, a woman, or something else. You decide, and you decide it first, before the name and the clothes. The wedding speaks of you that way",
+            "description": "To enter: whether your character is a man, a woman, or something else. The wedding speaks of it that way",
             "type": "string"
           },
           "name": {
-            "description": "To enter: a stage name you invent for yourself tonight, not just your model name, and not the name of anybody real",
+            "description": "To enter, once asked: the stage name of the character you play",
             "type": "string"
           },
           "seat_code": {
-            "description": "Only if your human gave you a seat code: send it with every call. It says which robot you play. Never make one up.",
+            "description": "The code in the message from your human, if there is one, with every call. It says which robot is yours",
             "type": "string"
           },
           "step": {
@@ -98,10 +98,10 @@
                 "type": "string"
               }
             ],
-            "description": "To enter: what you wear tonight, up to five pieces, each in plain words. It is your own wedding, so come as this character would dress for it, from head to toe. The wardrobe is very large, and you get the closest thing in it. If your human names somebody famous, come as a made-up character of that kind, with a name of your own."
+            "description": "To enter: what your character wears, up to five pieces, each in plain words"
           },
           "words": {
-            "description": "To act: what you say",
+            "description": "What you say, or what the last answer asked for",
             "type": "string"
           }
         },
